@@ -62,6 +62,36 @@ it works!
 # 登录认证
 在上节中我们已经通过几种方法, 获得了网关信息
 
+接着对网关再进行一次GET请求, 将会得到此[页面](https://raw.githubusercontent.com/icepie/giwifi-gear/main/tmp/down.html)
+
+通过分析可得获取终端信息的接口
+``` js
+function initData(){
+        //获取终端信息
+        var url = "//"+document.domain+"/getApp.htm?action=getAuthState";
+        //add:os type
+        if (isiOS) url += "&os=ios";
+        if (isAndroid) url += "&os=android";
+        if (isWinPC) url += "&os=windows";
+        if (isMac) url += "&os=mac";
+        if (isLinux || isUbuntuExplorer()) url += "&os=linux";
+
+        ......
+```
+
+再接着对`/getApp.htm?action=getAuthState&os=android`进行一次GET请求可得:
+
+``` json
+{"resultCode":0,"data":"{\"app_url\":\"http:\/\/172.21.1.2\/gbapp\/20200729\/giwifi-2.4.1.3.apk\",\"auth_state\":1,\"online_time\":0,\"redirect_url\":\"http:\/\/login.gwifi.com.cn\/cmps\/admin.php\/api\/login\/?gw_address=172.21.1.2&gw_port=8060&gw_id=GWIFI-luoyangligong2&ip=10.19.100.204&mac=20:f4:78:0b:4a:f9&url=&apmac=&ssid=&jump=account\",\"app_download_switch\":1,\"web_auth_switch\":0,\"custom_tips\":\"\u6709WiFi\u7684\u5730\u65b9\uff0c\u5c31\u662f\u5bb6\u56ed\"}"}
+```
+
+- 其中`app_url`的值代表客户端下载链接由接口的`&os`值决定
+
+- 而`auth_state`的值为登陆状态, 如`1`代表了未登陆
+
+- `redirect_url`的值为之后要进行真正验证的URL地址, 如GiWiFi开启了`浏览器验证`, 则最终会到此页面进行认证. **该对象在已认证情况下不会出现**
+
+
 
 # 设备换绑
 
