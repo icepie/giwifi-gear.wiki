@@ -1,1 +1,5 @@
-主要
+```ruby
+  def foo
+    puts 'bar'
+  end
+```
