@@ -1,5 +1,3 @@
-```ruby
-  def foo
-    puts 'bar'
-  end
-```
+### I made it with love!
+
+powered by [icepie](https://github.com/icepie)
