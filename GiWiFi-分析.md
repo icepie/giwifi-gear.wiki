@@ -23,7 +23,7 @@
 ## 方式一: 通过重定向网址
 当设备连接上GiWiFi之后, 若处于**未认证状态**时, 将会把任意URL重定向至同一页面
 
-如:
+如对`http://test.gwifi.com.cn/`进行一次GET请求则会, 返回如下页面:
 
 ``` html
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -43,8 +43,25 @@
 </body>
 </html>
 ```
+从中可以得到`delayURL("<URL>");`当中的`<URL>`便是浏览器会自动跳转的认证页面, 其中的`host`与`port`信息将用于后面的操作
+
+如此时**已认证**或者未连接GiWiFi将会返回
+```
+it works!
+```
+
+但是此自动获取网关的方式不适用于已认证后的情景!
+
+## 方式二: 通过获取本地网卡信息
+**windows**: 使用`ipconfig`, `arp`等命令得到网关
+
+**类unix**: 使用`ip`, `arp`等命令得到网关
+
+但此种方式对于多网卡用户来说并不准确!
 
 # 登录认证
+在上节中我们已经通过几种方法, 获得了网关信息
+
 
 # 设备换绑
 
